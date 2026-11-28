@@ -1,0 +1,171 @@
+const kahani = document.querySelector("#kahani");
+const stage = document.querySelector(".kahani-stage");
+const cityLayer = document.querySelector(".kahani-city");
+const frameLayer = document.querySelector(".kahani-frames");
+const storySteps = document.querySelector("#kahani-scenes");
+const storyBackground = new URL(wedding.storyBackground, document.baseURI);
+cityLayer.style.backgroundImage = `url(${JSON.stringify(storyBackground.href)})`;
+kahani.classList.toggle("no-scenes", !wedding.storyScenes.length);
+const storyStartTarget = wedding.storyScenes.length ? "#scene-1" : "#just-married";
+document.querySelector(".kahani-start").href = storyStartTarget;
+document.querySelector(".kahani-arrow").href = storyStartTarget;
+
+const frames = wedding.storyScenes.map(({ src, caption }, index) => {
+  const art = new Image();
+  art.src = src;
+  art.alt = "";
+  art.decoding = "async";
+  frameLayer.append(art);
+
+  const step = document.createElement("section");
+  step.className = "kahani-step kahani-scene";
+  step.id = `scene-${index + 1}`;
+  const still = new Image();
+  still.className = "kahani-still";
+  still.src = src;
+  still.alt = "";
+  const label = document.createElement("p");
+  label.className = "kahani-caption";
+  label.textContent = caption;
+  step.append(still, label);
+  storySteps.append(step);
+  return { art };
+});
+
+const details = document.querySelector("#invitation");
+details.hidden = !wedding.showWeddingDetails;
+document.querySelector("#invitation-link").hidden = details.hidden;
+document.querySelector("#site-footer").hidden = details.hidden;
+if (!wedding.map) document.querySelector("#venue-map").hidden = true;
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const narrowStage = matchMedia("(max-width: 650px)");
+let pendingFrame = 0;
+
+function drawStory() {
+  pendingFrame = 0;
+  if (reduceMotion.matches) return;
+  const height = stage.offsetHeight || 1;
+  const progress = clamp(-kahani.getBoundingClientRect().top / height, 0, frames.length + 1);
+  const smooth = (start, end) => {
+    const t = clamp((progress - start) / (end - start), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  // The street moves while the bike is in motion and holds during pickup.
+  const street = smooth(0.3, 2.55) * 4 + smooth(3.12, 5.2) * 6.5 + smooth(5.2, 6) * 1.5;
+  cityLayer.style.transform = `translate3d(${-street}%, ${street * 0.22}%, 0) scale(1.27)`;
+
+  const approach = smooth(0.35, 2.68);
+  const pickup = smooth(2.7, 3.12);
+  const ride = smooth(3.12, 5.0);
+  const departure = smooth(5.0, 6.0);
+  const roadBob = Math.sin(progress * 26) * 0.55;
+  const speed = Math.sin(ride * Math.PI) * roadBob;
+  const narrow = narrowStage.matches;
+  const poses = [
+    { visible: progress > 0.18 && progress < 2.7, x: -92 + (narrow ? 76 : 75) * approach, y: roadBob * (1 - approach), scale: narrow ? 0.82 : 0.86, angle: 0 },
+    { visible: progress >= 0.72 && progress < 2.7, x: 0, y: 1, scale: narrow ? 0.84 : 0.72, angle: 0 },
+    { visible: progress >= 2.7 && progress < 3.12, x: -4 + 4 * pickup, y: 0, scale: 0.83 + 0.015 * pickup, angle: -1.3 * Math.sin(pickup * Math.PI) },
+    { visible: progress >= 3.12 && progress < 5, x: 2 + ride * (narrow ? 4 : 12), y: speed, scale: 0.85, angle: 0.7 * Math.sin(ride * Math.PI) },
+    { visible: progress >= 5, x: (narrow ? 4 : 11) * (1 - departure), y: -departure * (narrow ? 9 : 16), scale: 0.74 - departure * (narrow ? 0.1 : 0.24), angle: 0 }
+  ];
+
+  frames.forEach(({ art }, index) => {
+    const pose = poses[index];
+    if (!pose) return;
+    art.style.visibility = pose.visible ? "visible" : "hidden";
+    art.style.transform = `translate3d(${pose.x}%, ${pose.y}%, 0) rotate(${pose.angle}deg) scale(${pose.scale})`;
+  });
+}
+function scheduleStory() {
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(drawStory);
+}
+window.addEventListener("scroll", scheduleStory, { passive: true });
+window.addEventListener("resize", scheduleStory);
+window.addEventListener("pageshow", scheduleStory);
+reduceMotion.addEventListener("change", scheduleStory);
+drawStory();
+
+const closingContent = document.querySelector(".closing-content");
+const scrollControl = document.querySelector("#story-scroll-control");
+const startLinks = document.querySelectorAll(".kahani-start, .kahani-arrow");
+let autoFrame = 0;
+let autoDelay = 0;
+let previousTime = 0;
+let targetScroll = 0;
+
+function scrollLimit() {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const content = closingContent.getBoundingClientRect();
+  const center = window.scrollY + content.top + closingContent.offsetHeight / 2;
+  return clamp(center - window.innerHeight / 2, 0, maxScroll);
+}
+function pauseAutoScroll() {
+  window.clearTimeout(autoDelay);
+  cancelAnimationFrame(autoFrame);
+  autoDelay = autoFrame = previousTime = 0;
+  scrollControl.textContent = "Resume scrolling";
+}
+function advanceScroll(time) {
+  const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
+  previousTime = time;
+  const limit = scrollLimit();
+  const speed = limit / 12000;
+  targetScroll = Math.min(limit, targetScroll + elapsed * speed);
+  window.scrollTo({ top: targetScroll, behavior: "instant" });
+  if (targetScroll >= limit) {
+    pauseAutoScroll();
+    scrollControl.hidden = true;
+    return;
+  }
+  autoFrame = requestAnimationFrame(advanceScroll);
+}
+function startAutoScroll() {
+  if (reduceMotion.matches || autoFrame) return;
+  window.clearTimeout(autoDelay);
+  autoDelay = 0;
+  targetScroll = window.scrollY;
+  if (targetScroll >= scrollLimit()) return;
+  scrollControl.hidden = false;
+  scrollControl.textContent = "Pause scrolling";
+  autoFrame = requestAnimationFrame(advanceScroll);
+}
+function prepareAutoScroll() {
+  pauseAutoScroll();
+  scrollControl.hidden = reduceMotion.matches;
+  if (!reduceMotion.matches && !location.hash && window.scrollY < 2) {
+    scrollControl.textContent = "Pause scrolling";
+    autoDelay = window.setTimeout(startAutoScroll, 2400);
+  }
+}
+scrollControl.addEventListener("click", () => {
+  if (autoFrame || autoDelay) pauseAutoScroll();
+  else startAutoScroll();
+});
+startLinks.forEach(link => link.addEventListener("click", event => {
+  if (reduceMotion.matches) return;
+  event.preventDefault();
+  startAutoScroll();
+}));
+window.addEventListener("wheel", pauseAutoScroll, { passive: true });
+window.addEventListener("touchmove", pauseAutoScroll, { passive: true });
+window.addEventListener("keydown", event => {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) pauseAutoScroll();
+});
+document.querySelector(".kahani-skip").addEventListener("click", pauseAutoScroll);
+reduceMotion.addEventListener("change", prepareAutoScroll);
+prepareAutoScroll();
+
+const closingPage = document.querySelector("#closing-page");
+if ("IntersectionObserver" in window) {
+  const closingObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        closingPage.classList.add("is-in-view");
+        closingObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.25 });
+  closingObserver.observe(closingContent);
+}
