@@ -315,26 +315,9 @@ footer span { font-size: 1.65rem; }
 }
 .kahani-skip { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); right: max(20px, env(safe-area-inset-right)); font-size: .875rem; }
 .kahani-scene { place-items: end center; }
-.kahani-caption {
-  background: #12232ee8;
-  color: #fff3e0;
-  padding: 10px 20px;
-  border: 1px solid #dbb879a6;
-  font-family: var(--serif);
-  font-size: clamp(1.05rem, 2.4vw, 1.5rem);
-}
 .kahani-still { display: none; }
 .kahani-final { align-items: start; justify-items: center; padding-top: clamp(24px, 7svh, 72px); }
-.kahani-invite {
-  max-width: 640px;
-  padding: clamp(14px, 3vw, 30px) clamp(18px, 4vw, 45px);
-  background: #10232de8;
-  border: 1px solid #efcb8db8;
-}
-.kahani-invite .eyebrow, .kahani-date { color: #ffda98; }
-.kahani-invite h2 { font-size: clamp(1.65rem, 4.2vw, 3.45rem); margin: 7px 0 10px; }
 .kahani-date { font: clamp(1.05rem, 2.6vw, 1.6rem) var(--serif); margin-top: 12px; }
-.kahani-invite .button { margin-top: 14px; }
 .kahani.no-scenes .kahani-final { align-items: center; }
 @media (max-width: 650px) {
   .kahani h1 { font-size: clamp(2.55rem, 11vw, 4.6rem); }
@@ -350,18 +333,13 @@ footer span { font-size: 1.65rem; }
     object-position: center bottom;
   }
   .kahani-scene { padding-bottom: max(8svh, calc(env(safe-area-inset-bottom) + 14px)); }
-  .kahani-caption { max-width: 29ch; padding: 8px 13px; }
-  .kahani-final { padding-top: max(18px, calc(env(safe-area-inset-top) + 10px)); }
-  .kahani-invite { width: min(100%, 420px); padding: 14px 12px; }
+    .kahani-final { padding-top: max(18px, calc(env(safe-area-inset-top) + 10px)); }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .kahani h1 { font-size: clamp(2.2rem, 8svh, 3.5rem); margin: 6px 0 12px; }
   .kahani-frames img { height: 66%; bottom: 13%; }
   .kahani-scene { padding-block: 12px; }
   .kahani-final { padding-top: 12px; }
-  .kahani-invite { padding-block: 8px; }
-  .kahani-invite h2 { margin-block: 4px; font-size: 1.5rem; }
-  .kahani-date { margin-top: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kahani-frames { display: none; }
@@ -379,12 +357,9 @@ footer span { font-size: 1.65rem; }
   margin: 0 auto 14px;
   filter: drop-shadow(0 2px 12px #081620b0);
 }
-.invite-heading { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 18px); }
-.invite-logo { width: clamp(42px, 8vw, 68px); flex: none; }
 .footer-logo { width: 60px; margin: 0 auto 10px; }
 @media (orientation: landscape) and (max-height: 520px) {
   .opening-logo { width: min(21svh, 82px); margin-bottom: 4px; }
-  .invite-logo { width: 38px; }
 }
 
 /* Frame the entire site without intercepting taps or changing scroll geometry. */
@@ -450,8 +425,8 @@ body::after {
   position: relative;
   --ink-red: #550702;
   --silk-height: clamp(70px, 18.5svh, 280px);
-  min-height: 150vh;
-  min-height: 150svh;
+  min-height: 120vh;
+  min-height: 120svh;
   display: grid;
   grid-template-rows: 1fr auto 1fr var(--silk-height);
   color: var(--ink-red);
@@ -471,7 +446,7 @@ body::after {
 }
 .closing-ganpati {
   display: block;
-  width: clamp(46px, 7svh, 72px);
+  width: clamp(39px, 6svh, 62px);
   height: auto;
   margin-inline: auto;
 }
@@ -497,16 +472,7 @@ body::after {
 .closing-lotus { width: clamp(32px, 8vw, 150px); }
 .closing-divider { display: flex; align-items: center; gap: clamp(13px, 1.8vw, 32px); }
 .closing-divider svg { display: block; width: clamp(14px, 1.65vw, 30px); fill: #500811; }
-.closing-sanskrit {
-  color: #84602e;
-  font: 600 clamp(.9rem, 1.65vw, 1.55rem)/1.5 "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif;
-}
-.closing-kolam { flex: none; width: clamp(49px, min(11vw, 17svh), 175px); }
-.closing-kolam svg { display: block; width: 100%; fill: #ba9d65; }
 .closing-date h3 { line-height: 1.25; font-size: clamp(1.75rem, min(4.5vw, 6.5svh), 4.7rem); padding-block: .13em .35em; }
-.closing-date time { display: grid; font-size: clamp(1rem, 2vw, 1.95rem); line-height: 1.2; }
-.closing-date time span { font-size: 1.9em; }
-.closing-date time small { font-size: .8em; text-transform: uppercase; margin-top: .35em; }
 .closing-message { margin-top: .4rem; max-width: 47ch; font-size: clamp(.95rem, 1.65vw, 1.6rem); line-height: 1.37; }
 .closing-silk { grid-row: 4; background: #5b0b17 url("assets/closing/border.jpg") center bottom / auto 100% repeat-x; }
 @media (max-width: 430px) {
@@ -519,7 +485,7 @@ body::after {
   .closing-content {
     min-height: 81.5svh;
     display: grid;
-    grid-template-rows: repeat(6, minmax(min-content, auto));
+    grid-template-rows: repeat(5, minmax(min-content, auto));
     justify-items: center;
     align-items: center;
     gap: clamp(18px, 2.4svh, 36px);
@@ -544,14 +510,6 @@ body::after {
   .closing-page.is-in-view .closing-divider svg:nth-child(2) { animation-duration: 5.6s; }
   .closing-page.is-in-view .closing-divider svg:nth-child(3) { animation-duration: 6.4s; }
   .closing-page.is-in-view .closing-date h3 { animation: closing-zoom 2.2s ease-in-out infinite; }
-  .closing-page.is-in-view .closing-kolam path {
-    stroke: #ba9d65;
-    stroke-width: .7;
-    stroke-linecap: round;
-    stroke-dasharray: 1;
-    animation: closing-draw 1.35s ease-out both;
-  }
-  .closing-page.is-in-view .closing-kolam circle { animation: closing-dot .35s .9s ease-out both; }
 
   @keyframes closing-float {
     0%, 100% { transform: translateY(2px); }
@@ -566,15 +524,9 @@ body::after {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.055); }
   }
-  @keyframes closing-draw {
-    0% { stroke-dashoffset: 1; fill-opacity: 0; }
-    78% { stroke-dashoffset: 0; fill-opacity: 0; stroke-opacity: 1; }
-    100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; }
-  }
-  @keyframes closing-dot { from { opacity: 0; } to { opacity: 1; } }
 }
 
-.closing-confetti { position: absolute; inset: 23% 0 20%; pointer-events: none; overflow: hidden; }
+.closing-confetti { position: absolute; inset: 0 0 var(--silk-height); pointer-events: none; overflow: hidden; }
 .closing-confetti i {
   position: absolute;
   left: var(--x);
@@ -594,7 +546,7 @@ body::after {
     0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
     9% { opacity: .78; }
     48% { opacity: .65; }
-    65%, 100% { opacity: 0; transform: translate3d(var(--drift), 88svh, 0) rotate(440deg); }
+    65%, 100% { opacity: 0; transform: translate3d(var(--drift), 115svh, 0) rotate(440deg); }
   }
 }
 
@@ -638,4 +590,324 @@ body::after {
     11% { opacity: .8; }
     33%, 100% { opacity: 0; transform: scale(1.6) rotate(25deg); }
   }
+}
+
+.closing-date { min-width: 0; }
+.calendar-scene {
+  position: relative;
+  isolation: isolate;
+  width: clamp(175px, 25vw, 300px);
+  margin: 0 auto;
+}
+.calendar-card { display: block; width: 100%; height: auto; }
+.calendar-couple {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Center of the printed Sunday 28 on the 1086 × 1448 calendar artwork. */
+  --date-x: 21.55%;
+  --date-y: 65%;
+}
+.calendar-walker {
+  position: absolute;
+  width: 53%;
+  aspect-ratio: 3 / 2;
+  top: calc(var(--date-y) + 5%);
+  left: var(--walk-to);
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+.calendar-walker img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.calendar-passing-step { opacity: 0; }
+.calendar-jayesh { --walk-from: -17%; --walk-to: calc(var(--date-x) - 11%); }
+.calendar-shruti { --walk-from: 109%; --walk-to: calc(var(--date-x) + 11%); }
+.calendar-celebration {
+  position: absolute;
+  left: var(--date-x);
+  top: calc(var(--date-y) + 5%);
+  width: 74%;
+  height: 26.5%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+}
+.calendar-heart {
+  position: absolute;
+  left: var(--date-x);
+  top: var(--date-y);
+  width: 15%;
+  overflow: visible;
+  transform: translate(-50%, -48%);
+}
+.calendar-heart path {
+  fill: none;
+  stroke: #982333;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 430px) {
+  .closing-date-row { gap: 4px; }
+  .calendar-scene { width: clamp(150px, 53vw, 220px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-scene.animation-ready:not(.is-in-view) .calendar-couple { visibility: hidden; }
+  .calendar-scene.is-in-view .calendar-walker {
+    animation: calendar-walk-in 1.9s cubic-bezier(.2,.55,.55,1) both;
+  }
+  .calendar-scene.is-in-view .calendar-stride { animation: calendar-stride .38s steps(1) 5; }
+  .calendar-scene.is-in-view .calendar-passing-step { animation: calendar-passing-step .38s steps(1) 5; }
+  .calendar-scene.is-in-view .calendar-heart path {
+    stroke-dasharray: 1;
+    animation: calendar-draw-heart .55s 1.9s ease-out both;
+  }
+  @keyframes calendar-walk-in {
+    0% { left: var(--walk-from); visibility: visible; }
+    99.99% { visibility: visible; }
+    100% { left: var(--walk-to); visibility: hidden; }
+  }
+  .calendar-scene.is-in-view .calendar-celebration {
+    animation: calendar-join-hands 1.9s step-end both,
+      calendar-happy-hop 1.9s 2.1s ease-in-out infinite;
+  }
+  @keyframes calendar-join-hands {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+  }
+  @keyframes calendar-happy-hop {
+    0%, 35%, 100% { transform: translateX(-50%); }
+    14% { transform: translate(-50%, -10%) rotate(-3deg); }
+    24% { transform: translate(-50%, 0) scale(1.025, .975); }
+    30% { transform: translate(-50%, -3%); }
+  }
+  @keyframes calendar-stride { 50% { opacity: 0; } }
+  @keyframes calendar-passing-step {
+    50% { opacity: 1; transform: translateY(-2px); }
+  }
+  @keyframes calendar-draw-heart {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+.closing-elephant {
+  flex: none;
+  width: clamp(67px, min(15vw, 21svh), 215px);
+  transform-origin: 50% 88%;
+}
+.closing-elephant img { display: block; width: 100%; height: auto; }
+.closing-elephant-right img { transform: scaleX(-1); }
+@media (max-width: 430px) {
+  .closing-elephant { width: clamp(48px, 16vw, 68px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing-page.is-in-view .closing-elephant { animation: elephant-happy-sway 1.6s ease-in-out infinite; }
+  .closing-page.is-in-view .closing-elephant-right { animation-delay: -.8s; }
+  @keyframes elephant-happy-sway {
+    0%, 52%, 100% { transform: translateY(0) rotate(0); }
+    14% { transform: translateY(-3%) rotate(-6deg); }
+    30% { transform: translateY(-5%) rotate(5deg); }
+    42% { transform: translateY(-1%) rotate(-2deg); }
+  }
+}
+
+.closing-decor {
+  position: absolute;
+  inset: 0 0 var(--silk-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+.closing-content { position: relative; z-index: 1; }
+.closing-decor img { position: absolute; display: block; height: auto; }
+.closing-hanging {
+  top: -8px;
+  width: clamp(64px, 15vw, 260px);
+  transform-origin: top center;
+}
+.closing-hanging-left { left: max(6px, env(safe-area-inset-left)); }
+.closing-hanging-right {
+  right: max(6px, env(safe-area-inset-right));
+  --mirror: -1;
+  transform: scaleX(-1);
+}
+.closing-bouquet { bottom: -1.5%; width: clamp(74px, 16vw, 260px); }
+.closing-bouquet-left { left: 0; transform: scaleX(-1); }
+.closing-bouquet-right { right: 0; }
+.closing-birds {
+  position: absolute;
+  inset: 0 auto auto 0;
+  aspect-ratio: 2 / 1;
+  width: clamp(140px, 19vw, 305px);
+  opacity: 0;
+}
+/* Isolate one bird from the shared three-pose artwork. */
+.closing-bird-1 { clip-path: polygon(13% 24%, 37% 24%, 40% 90%, 13% 90%); }
+.closing-bird-2 { clip-path: polygon(33% 0, 62% 0, 62% 46%, 60% 69%, 40% 69%, 37% 55%, 33% 53%); }
+.closing-bird-3 { clip-path: polygon(61.8% 22%, 86% 22%, 86% 85%, 60.6% 85%, 60.6% 48%); }
+.closing-glints i {
+  position: absolute;
+  top: var(--glint-y);
+  left: var(--glint-x);
+  width: clamp(22px, 6vw, 74px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8de 0%, #f7cf77a8 25%, transparent 70%);
+  opacity: 0;
+}
+.closing-glints i:nth-child(1) { --glint-x: 12%; --glint-y: 24%; --glint-delay: .4s; }
+.closing-glints i:nth-child(2) { --glint-x: 84%; --glint-y: 35%; --glint-delay: 2s; }
+.closing-glints i:nth-child(3) { --glint-x: 8%; --glint-y: 68%; --glint-delay: 3.6s; }
+.closing-glints i:nth-child(4) { --glint-x: 87%; --glint-y: 78%; --glint-delay: 5.2s; }
+@media (max-width: 650px) {
+  .closing-hanging { width: clamp(60px, 21vw, 122px); }
+  .closing-bouquet { width: clamp(60px, 19vw, 116px); opacity: .8; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .closing-page.is-in-view .closing-hanging {
+    animation: closing-latkan-sway 4.4s ease-in-out infinite;
+  }
+  .closing-page.is-in-view .closing-hanging-right { animation-delay: -2.2s; }
+  .closing-page.is-in-view .closing-glints i { animation: closing-camera-glint 6.6s var(--glint-delay) ease-out infinite both; }
+  @keyframes closing-latkan-sway {
+    0%, 100% { transform: rotate(-3deg) scaleX(var(--mirror, 1)); }
+    50% { transform: rotate(3deg) scaleX(var(--mirror, 1)); }
+  }
+  @keyframes closing-camera-glint {
+    0%, 2%, 13%, 100% { opacity: 0; transform: scale(.55); }
+    5% { opacity: .72; transform: scale(1); }
+    9% { opacity: .22; transform: scale(1.3); }
+  }
+}
+
+.closing-decor .bird-frame { inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.bird-upstroke, .bird-downstroke { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .closing-page.is-in-view .bird-frame { animation: bird-wingbeat .48s linear infinite; }
+  .closing-page.is-in-view .bird-glide { animation-delay: -.32s; }
+  .closing-page.is-in-view .bird-upstroke { animation-delay: -.16s; }
+  .closing-page.is-in-view .closing-bird-2 .bird-frame { animation-duration: .54s; }
+  .closing-page.is-in-view .closing-bird-2 .bird-glide { animation-delay: -.36s; }
+  .closing-page.is-in-view .closing-bird-2 .bird-upstroke { animation-delay: -.18s; }
+  @keyframes bird-wingbeat {
+    0%, 27% { opacity: 1; }
+    37%, 90% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .closing-page { --silk-height: clamp(40px, 8svh, 72px); }
+  .closing-content {
+    min-height: calc(120svh - var(--silk-height));
+    justify-content: center;
+    gap: clamp(13px, 2.2svh, 24px);
+    padding-block: clamp(48px, 8svh, 88px) clamp(26px, 5svh, 54px);
+    padding-inline: max(11px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .closing-names { width: 100%; gap: clamp(3px, 1.4vw, 10px); }
+  .closing-names h2 { font-size: clamp(1.55rem, 7.6vw, 3.25rem); }
+  .closing-date-row { position: relative; width: 100%; }
+  .closing-date { width: 100%; }
+  .closing-date h3 { font-size: clamp(2rem, 7.4vw, 3.25rem); }
+  .calendar-scene {
+    width: clamp(175px, 74vw, 365px);
+    margin-bottom: clamp(20px, 7vw, 40px);
+  }
+  .calendar-walker {
+    width: 70%;
+    top: calc(var(--date-y) + 7%);
+  }
+  .calendar-jayesh { --walk-to: calc(var(--date-x) - 12%); }
+  .calendar-shruti { --walk-to: calc(var(--date-x) + 12%); }
+  .calendar-celebration {
+    top: calc(var(--date-y) + 7%);
+    width: 96%;
+    height: 39%;
+  }
+  .closing-elephant {
+    position: absolute;
+    top: 44%;
+    width: clamp(58px, 20vw, 115px);
+    z-index: 1;
+  }
+  .closing-elephant-left { left: 0; }
+  .closing-elephant-right { right: 0; }
+  .closing-message { max-width: min(92%, 43ch); }
+}
+
+.closing-wedding-arrangement {
+  right: clamp(24px, 5vw, 90px);
+  bottom: 1%;
+  width: clamp(155px, 20vw, 320px);
+}
+@media (max-width: 650px) {
+  .closing-wedding-arrangement {
+    right: clamp(8px, 3vw, 24px);
+    width: clamp(85px, 25vw, 150px);
+  }
+}
+
+.closing-venue {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  max-width: min(100%, 45ch);
+  padding-inline: 8px;
+}
+.closing-venue h3 { font-size: clamp(1.35rem, 3vw, 2.25rem); }
+.closing-venue address { font-style: normal; line-height: 1.45; }
+.closing-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 5px; }
+.closing-actions .button { min-height: 44px; padding: 8px 15px; }
+
+.closing-actions { gap: 12px; }
+.closing-actions :is(.closing-directions-button, .closing-calendar-button) {
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid #672332;
+  box-shadow: 0 3px 0 #67233235, 0 6px 14px #6f2d241c;
+  white-space: nowrap;
+}
+.closing-directions-button { background: #6f1d2c; color: #fff6e6; }
+.closing-directions-button:hover { background: #541221; }
+.closing-calendar-button { background: #ffda98; color: #551825; }
+.closing-calendar-button:hover { background: #f6c979; }
+.closing-actions svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.closing-decor .closing-toran-center {
+  top: 4px;
+  left: 50%;
+  width: clamp(190px, 55vw, 1000px);
+  max-width: 67%;
+  max-height: 15svh;
+  object-fit: contain;
+  object-position: center top;
+  transform: translateX(-50%);
+}
+@media (max-width: 650px) {
+  .closing-decor .closing-toran-center { max-height: 11svh; }
+  .closing-hanging { width: clamp(45px, 15vw, 95px); }
+}
+
+/* Reserve the top band for the centered garland before the Ganpati row. */
+.closing-content { padding-top: max(16svh, 52px); }
+@media (max-width: 650px) {
+  .closing-content { padding-top: max(13svh, 55px); }
 }

@@ -120,22 +120,42 @@ function calendarText(value) {
   return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n")
     .replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
-document.querySelector("#calendar").hidden = !hasDate;
-document.querySelector("#calendar").addEventListener("click", () => {
-  const end = new Date(date.getTime() + wedding.durationMinutes * 60000);
+const allDayStart = new Date(`${wedding.calendarDay}T00:00:00Z`);
+const hasCalendarDay = Number.isFinite(allDayStart.getTime());
+const directions = new URL("https://www.google.com/maps/dir/");
+directions.searchParams.set("api", "1");
+const venueLocation = [wedding.venue, wedding.address].filter(Boolean).join(", ");
+directions.searchParams.set("destination", venueLocation);
+externalLink(document.querySelector("#closing-directions"), directions.href);
+
+function downloadWeddingCalendar() {
+  const start = hasDate ? date : allDayStart;
+  const end = new Date(start.getTime() + (hasDate ? wedding.durationMinutes * 60000 : 86400000));
+  const dateLines = hasDate ? [
+    `DTSTART:${calendarDate(start)}`, `DTEND:${calendarDate(end)}`
+  ] : [
+    `DTSTART;VALUE=DATE:${calendarDate(start).slice(0, 8)}`,
+    `DTEND;VALUE=DATE:${calendarDate(end).slice(0, 8)}`
+  ];
   const rows = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN",
-    "BEGIN:VEVENT", `UID:${date.getTime()}-${encodeURIComponent(names)}@wedding-invitation.local`,
-    `DTSTAMP:${calendarDate(new Date())}`, `DTSTART:${calendarDate(date)}`,
-    `DTEND:${calendarDate(end)}`, `SUMMARY:${calendarText(`${names} Wedding`)}`,
-    `LOCATION:${calendarText([wedding.venue, wedding.address, wedding.city].join(", "))}`,
+    "BEGIN:VEVENT", `UID:${start.getTime()}-${encodeURIComponent(names)}@wedding-invitation.local`,
+    `DTSTAMP:${calendarDate(new Date())}`, ...dateLines,
+    `SUMMARY:${calendarText(`${names} Wedding`)}`,
+    `LOCATION:${calendarText(venueLocation)}`,
+    `URL:${wedding.map || directions.href}`,
     "END:VEVENT", "END:VCALENDAR", ""
   ];
   const url = URL.createObjectURL(new Blob([rows.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "wedding.ics";
+  link.download = "shruti-jayesh-wedding.ics";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+}
 
+for (const id of ["calendar", "closing-calendar"]) {
+  const button = document.getElementById(id);
+  button.hidden = !hasDate && !hasCalendarDay;
+  button.addEventListener("click", downloadWeddingCalendar);
+}

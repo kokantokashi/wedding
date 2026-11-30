@@ -6,7 +6,7 @@ const storySteps = document.querySelector("#kahani-scenes");
 const storyBackground = new URL(wedding.storyBackground, document.baseURI);
 cityLayer.style.backgroundImage = `url(${JSON.stringify(storyBackground.href)})`;
 kahani.classList.toggle("no-scenes", !wedding.storyScenes.length);
-const storyStartTarget = wedding.storyScenes.length ? "#scene-1" : "#just-married";
+const storyStartTarget = wedding.storyScenes.length ? "#scene-1" : "#closing-page";
 document.querySelector(".kahani-start").href = storyStartTarget;
 document.querySelector(".kahani-arrow").href = storyStartTarget;
 
@@ -23,11 +23,8 @@ const frames = wedding.storyScenes.map(({ src, caption }, index) => {
   const still = new Image();
   still.className = "kahani-still";
   still.src = src;
-  still.alt = "";
-  const label = document.createElement("p");
-  label.className = "kahani-caption";
-  label.textContent = caption;
-  step.append(still, label);
+  still.alt = caption;
+  step.append(still);
   storySteps.append(step);
   return { art };
 });
@@ -168,4 +165,61 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.25 });
   closingObserver.observe(closingContent);
+  const calendarScene = document.querySelector(".calendar-scene");
+  calendarScene.classList.add("animation-ready");
+  const calendarObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      calendarScene.classList.add("is-in-view");
+      calendarObserver.disconnect();
+    }
+  }, { threshold: 0.65 });
+  calendarObserver.observe(calendarScene);
+}
+
+if ("IntersectionObserver" in window) {
+  const flightArea = document.querySelector(".closing-decor");
+  const birds = [...flightArea.querySelectorAll(".closing-birds")];
+  const flights = new Map();
+  let flightAreaVisible = false;
+  const between = (low, high) => low + Math.random() * (high - low);
+
+  function flyBird(bird) {
+    if (!flightAreaVisible || reduceMotion.matches || flights.has(bird)) return;
+    const { width, height } = flightArea.getBoundingClientRect();
+    const span = bird.offsetWidth;
+    if (!width || !height || !span) return;
+    const eastbound = Math.random() < .5;
+    const direction = eastbound ? 1 : -1;
+    const start = eastbound ? -span : width + span;
+    const end = eastbound ? width : -2 * span;
+    const initialHeight = between(.08, .83) * height;
+    const finalHeight = between(.07, .84) * height;
+    const drift = between(-.12, .12) * height;
+    const transform = (x, y, tilt) =>
+      `translate3d(${x}px, ${y}px, 0) scaleX(${direction}) rotate(${tilt}deg)`;
+    const flight = bird.animate([
+      { transform: transform(start, initialHeight, -5), opacity: .82 },
+      { transform: transform(start + (end - start) * .47, (initialHeight + finalHeight) / 2 + drift, 6), opacity: .82 },
+      { transform: transform(end, finalHeight, -5), opacity: .82 }
+    ], { duration: between(4100, 8700), delay: between(150, 3100), easing: "linear" });
+    flights.set(bird, flight);
+    flight.onfinish = () => {
+      flights.delete(bird);
+      flyBird(bird);
+    };
+  }
+  function syncFlights() {
+    if (flightAreaVisible && !reduceMotion.matches) {
+      birds.forEach(flyBird);
+    } else {
+      flights.forEach(flight => flight.cancel());
+      flights.clear();
+    }
+  }
+  const birdsObserver = new IntersectionObserver(([entry]) => {
+    flightAreaVisible = entry.isIntersecting;
+    syncFlights();
+  });
+  birdsObserver.observe(flightArea);
+  reduceMotion.addEventListener("change", syncFlights);
 }
