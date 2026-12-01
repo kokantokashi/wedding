@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Thomas Charly";
+  src: url("assets/fonts/Thomas-Charly.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: "Cintarini";
   src: url("assets/fonts/Cintarini.ttf") format("truetype");
   font-style: normal;
@@ -301,7 +308,7 @@ footer span { font-size: 1.65rem; }
 }
 .kahani-copy { text-shadow: 0 2px 20px #091820; }
 .kahani-copy .eyebrow { color: #ffdb9e; }
-.kahani h1 { font-family: "Cintarini", var(--serif); font-size: clamp(3.5rem, 9vw, 8rem); letter-spacing: normal; line-height: 1.12; margin: 14px 0 30px; }
+.kahani h1 { font-family: "Thomas Charly", var(--serif); font-size: clamp(4rem, 11vw, 10rem); letter-spacing: normal; line-height: 1.12; margin: 14px 0 30px; }
 .kahani h1 i { color: #ffd391; font-size: .52em; font-style: normal; letter-spacing: normal; }
 .kahani-start, .kahani-skip {
   display: inline-flex;
@@ -320,7 +327,7 @@ footer span { font-size: 1.65rem; }
 .kahani-date { font: clamp(1.05rem, 2.6vw, 1.6rem) var(--serif); margin-top: 12px; }
 .kahani.no-scenes .kahani-final { align-items: center; }
 @media (max-width: 650px) {
-  .kahani h1 { font-size: clamp(2.55rem, 11vw, 4.6rem); }
+  .kahani h1 { font-size: clamp(3rem, 13vw, 5.7rem); }
   .kahani-city { background-position: 57% center; }
   .kahani-start, .kahani-skip { min-height: 44px; }
   .kahani-skip { right: auto; justify-self: center; }
@@ -414,12 +421,6 @@ body::after {
   cursor: pointer;
   font: inherit;
 }
-@media (max-width: 650px) {
-  .story-scroll-control {
-    top: max(12px, env(safe-area-inset-top));
-    bottom: auto;
-  }
-}
 
 .closing-page {
   position: relative;
@@ -446,7 +447,7 @@ body::after {
 }
 .closing-ganpati {
   display: block;
-  width: clamp(39px, 6svh, 62px);
+  width: clamp(34px, 5.2svh, 53px);
   height: auto;
   margin-inline: auto;
 }
@@ -465,7 +466,7 @@ body::after {
   line-height: 1.2;
   letter-spacing: normal;
 }
-.closing-names h2, .closing-date h3 { font-family: "Cintarini", var(--serif); }
+.closing-names h2, .closing-date h3 { font-family: "Thomas Charly", var(--serif); }
 .closing-name { display: grid; justify-items: center; row-gap: .3em; }
 .closing-name small { font-size: .37em; line-height: 1.4; }
 .closing-weds { font-size: .53em; }
@@ -894,20 +895,117 @@ body::after {
 .closing-decor .closing-toran-center {
   top: 4px;
   left: 50%;
-  width: clamp(190px, 55vw, 1000px);
-  max-width: 67%;
-  max-height: 15svh;
+  width: clamp(220px, 69vw, 1250px);
+  max-width: 82%;
+  max-height: 17svh;
   object-fit: contain;
   object-position: center top;
   transform: translateX(-50%);
 }
 @media (max-width: 650px) {
-  .closing-decor .closing-toran-center { max-height: 11svh; }
+  .closing-decor .closing-toran-center { max-height: 13svh; }
   .closing-hanging { width: clamp(45px, 15vw, 95px); }
 }
 
 /* Reserve the top band for the centered garland before the Ganpati row. */
-.closing-content { padding-top: max(16svh, 52px); }
+.closing-content { padding-top: max(calc(17svh + 12px), 48px); }
 @media (max-width: 650px) {
-  .closing-content { padding-top: max(13svh, 55px); }
+  .closing-content { padding-top: max(calc(13svh + 12px), 50px); }
+}
+
+.closing-countdown {
+  width: min(100%, 350px);
+  padding: 13px 12px;
+  border: 1px solid #812a3955;
+  border-radius: 10px;
+  background: #ffedbe;
+  color: #550702;
+}
+.closing-countdown .eyebrow { color: inherit; letter-spacing: .05em; }
+.closing-countdown h2 { font-size: clamp(1.25rem, 3vw, 1.9rem); margin: 6px 0 10px; }
+.closing-countdown .clock strong { font-size: clamp(1.35rem, 4vw, 2rem); }
+
+.closing-more {
+  position: fixed;
+  z-index: 12;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 48px;
+  padding: 10px 17px;
+  border: 1px solid #ffda98;
+  border-radius: 9px;
+  background: #6f1d2c;
+  color: #fff6e6;
+  box-shadow: 0 4px 15px #55070244;
+}
+#closing-details { scroll-margin-top: max(24px, env(safe-area-inset-top)); }
+@media (min-width: 1024px) {
+  .closing-elephant { width: clamp(205px, min(20vw, 29svh), 325px); }
+}
+
+.closing-credit {
+  grid-row: 3;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  padding: 8px 12px 12px;
+  color: #6f1d2c;
+  font-size: clamp(.9375rem, 1.6vw, 1.1rem);
+  text-align: center;
+}
+.closing-credit span { color: #9e3045; font-family: Georgia, serif; }
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .closing-hanging {
+    width: clamp(76px, 23vw, 145px);
+    top: -5px;
+  }
+  .closing-hanging-left { left: max(1px, env(safe-area-inset-left)); }
+  .closing-hanging-right { right: max(1px, env(safe-area-inset-right)); }
+}
+
+.kahani-hashtag {
+  position: sticky;
+  top: max(15px, env(safe-area-inset-top));
+  z-index: 4;
+  height: 0;
+  padding-right: max(16px, env(safe-area-inset-right));
+  text-align: right;
+  pointer-events: none;
+}
+.kahani-hashtag p {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #10232dbf;
+  color: #ffedcc;
+  font-family: var(--serif);
+  font-size: clamp(.78rem, 1.35vw, 1.08rem);
+  line-height: 1.35;
+}
+.kahani-hashtag span { color: #ef9aa6; font-family: Georgia, serif; }
+.closing-name img, .closing-weds img, .closing-wedding-lettering {
+  display: block;
+  height: auto;
+}
+.closing-name img { width: clamp(105px, min(26vw, 33svh), 410px); }
+.closing-weds img { width: clamp(29px, 6vw, 75px); }
+.closing-wedding-lettering { width: clamp(130px, min(24vw, 30svh), 315px); margin-inline: auto; }
+@media (max-width: 650px) {
+  .closing-name img { width: clamp(83px, 31vw, 181px); }
+  .closing-weds img { width: clamp(25px, 7vw, 42px); }
+  .closing-wedding-lettering { width: clamp(128px, 42vw, 215px); }
+}
+
+.kahani h1 { text-wrap: balance; }
+@media (max-width: 650px) {
+  .closing-names h2 { gap: clamp(5px, 1.5vw, 10px); }
+  .closing-lotus { width: clamp(17px, 5vw, 30px); }
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  .closing-content {
+    justify-content: flex-start;
+    padding-top: min(calc(23vw + 13px), calc(13svh + 8px));
+  }
 }

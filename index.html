@@ -14,6 +14,7 @@
 </head>
 <body>
 <header id="kahani" class="kahani" aria-labelledby="kahani-title">
+  <div class="kahani-hashtag"><p>#konkantokashi</p></div>
   <div class="kahani-stage" aria-hidden="true">
     <div class="kahani-city"></div>
     <div class="kahani-rain"></div>
@@ -54,17 +55,6 @@
     <h2>Wedding events</h2>
     <div class="schedule" id="schedule"></div>
     <template id="event-template"><article><p class="eyebrow event-date"></p><h3></h3><p class="event-time"></p><p class="event-note"></p><a class="text-link">Get directions</a></article></template>
-  </section>
-  <section class="section countdown" aria-labelledby="countdown-title">
-    <p class="eyebrow" data-fill="displayDate"></p>
-    <h2 id="countdown-title">Counting down</h2>
-    <div class="clock" id="clock" role="timer">
-      <div><strong id="days">00</strong><span>Days</span></div>
-      <div><strong id="hours">00</strong><span>Hours</span></div>
-      <div><strong id="minutes">00</strong><span>Minutes</span></div>
-      <div><strong id="seconds">00</strong><span>Seconds</span></div>
-    </div>
-    <p id="countdown-ended" hidden>The wedding day has arrived!</p>
   </section>
   <section class="section" id="gallery" hidden><h2>Captured moments</h2><div class="photos" id="photos"></div></section>
   <dialog id="lightbox" aria-label="Photo gallery">
@@ -140,9 +130,9 @@
     <header class="closing-names">
       <img class="closing-lotus closing-lotus-left" src="assets/closing/all-elements-04.svg" alt="">
       <h2 id="closing-title">
-        <span class="closing-name"><span data-fill="first"></span><small>Sugdare</small></span>
-        <span class="closing-weds">weds</span>
-        <span class="closing-name"><span data-fill="second"></span><small>Vishwakarma</small></span>
+        <span class="closing-name"><img src="assets/closing/lettering-shruti.svg" alt="Shruti Sugdare"></span>
+        <span class="closing-weds"><img src="assets/closing/lettering-weds.svg" alt="weds"></span>
+        <span class="closing-name"><img src="assets/closing/lettering-jayesh.svg" alt="Jayesh Vishwakarma"></span>
       </h2>
       <img class="closing-lotus closing-lotus-right" src="assets/closing/all-elements-05.svg" alt="">
     </header>
@@ -150,7 +140,7 @@
     <div class="closing-date-row">
       <div class="closing-elephant closing-elephant-left"><img src="assets/closing/celebration-elephant.png" alt=""></div>
       <div class="closing-date">
-        <h3>Wedding</h3>
+        <h3><img class="closing-wedding-lettering" src="assets/closing/lettering-wedding.svg" alt="Wedding"></h3>
         <div class="calendar-scene">
           <img class="calendar-card" src="assets/closing/calendar/february-2027.png" width="1086" height="1448" alt="Save the date. February 2027 calendar. The wedding is Sunday, 28 February 2027.">
           <div class="calendar-couple" aria-hidden="true">
@@ -171,7 +161,18 @@
       </div>
       <div class="closing-elephant closing-elephant-right"><img src="assets/closing/celebration-elephant.png" alt=""></div>
     </div>
-    <p class="closing-message">Together with our families, we cordially invite you to celebrate our wedding. It would mean so much to have you with us as we begin our life together.</p>
+    <p class="closing-message" id="closing-details" tabindex="-1">Together with our families, we cordially invite you to celebrate our wedding. It would mean so much to have you with us as we begin our life together.</p>
+  <section class="countdown closing-countdown" aria-labelledby="countdown-title">
+    <p class="eyebrow" data-fill="displayDate"></p>
+    <h2 id="countdown-title">Wedding countdown</h2>
+    <div class="clock" id="clock" role="timer">
+      <div><strong id="days">00</strong><span>Days</span></div>
+      <div><strong id="hours">00</strong><span>Hours</span></div>
+      <div><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+    <p id="countdown-ended" hidden>The wedding day has arrived!</p>
+  </section>
     <section class="closing-venue" aria-labelledby="closing-venue-name">
       <h3 id="closing-venue-name" data-fill="venue"></h3>
       <address data-fill="address"></address>
@@ -190,7 +191,9 @@
   </div>
   <div class="closing-confetti" aria-hidden="true"><i style="--x:7%;--delay:0.00s;--drift:-60px;--color:#a72b3e"></i><i style="--x:44%;--delay:0.85s;--drift:-31px;--color:#dd9c32"></i><i style="--x:81%;--delay:1.70s;--drift:-2px;--color:#d36b68"></i><i style="--x:19%;--delay:2.55s;--drift:27px;--color:#b56221"></i><i style="--x:56%;--delay:0.65s;--drift:56px;--color:#ba384e"></i><i style="--x:93%;--delay:1.50s;--drift:-36px;--color:#a72b3e"></i><i style="--x:31%;--delay:2.35s;--drift:-7px;--color:#dd9c32"></i><i style="--x:68%;--delay:0.45s;--drift:22px;--color:#d36b68"></i><i style="--x:6%;--delay:1.30s;--drift:51px;--color:#b56221"></i><i style="--x:43%;--delay:2.15s;--drift:-41px;--color:#ba384e"></i><i style="--x:80%;--delay:0.25s;--drift:-12px;--color:#a72b3e"></i><i style="--x:18%;--delay:1.10s;--drift:17px;--color:#dd9c32"></i><i style="--x:55%;--delay:1.95s;--drift:46px;--color:#d36b68"></i><i style="--x:92%;--delay:0.05s;--drift:-46px;--color:#b56221"></i><i style="--x:30%;--delay:0.90s;--drift:-17px;--color:#ba384e"></i><i style="--x:67%;--delay:1.75s;--drift:12px;--color:#a72b3e"></i><i style="--x:5%;--delay:2.60s;--drift:41px;--color:#dd9c32"></i><i style="--x:42%;--delay:0.70s;--drift:-51px;--color:#d36b68"></i><i style="--x:79%;--delay:1.55s;--drift:-22px;--color:#b56221"></i><i style="--x:17%;--delay:2.40s;--drift:7px;--color:#ba384e"></i><i style="--x:54%;--delay:0.50s;--drift:36px;--color:#a72b3e"></i><i style="--x:91%;--delay:1.35s;--drift:-56px;--color:#dd9c32"></i><i style="--x:29%;--delay:2.20s;--drift:-27px;--color:#d36b68"></i><i style="--x:66%;--delay:0.30s;--drift:2px;--color:#b56221"></i><i style="--x:4%;--delay:1.15s;--drift:31px;--color:#ba384e"></i><i style="--x:41%;--delay:2.00s;--drift:60px;--color:#a72b3e"></i><i style="--x:78%;--delay:0.10s;--drift:-32px;--color:#dd9c32"></i><i style="--x:16%;--delay:0.95s;--drift:-3px;--color:#d36b68"></i><i style="--x:53%;--delay:1.80s;--drift:26px;--color:#b56221"></i><i style="--x:90%;--delay:2.65s;--drift:55px;--color:#ba384e"></i><i style="--x:28%;--delay:0.75s;--drift:-37px;--color:#a72b3e"></i><i style="--x:65%;--delay:1.60s;--drift:-8px;--color:#dd9c32"></i><i style="--x:3%;--delay:2.45s;--drift:21px;--color:#d36b68"></i><i style="--x:40%;--delay:0.55s;--drift:50px;--color:#b56221"></i><i style="--x:77%;--delay:1.40s;--drift:-42px;--color:#ba384e"></i><i style="--x:15%;--delay:2.25s;--drift:-13px;--color:#a72b3e"></i><i style="--x:52%;--delay:0.35s;--drift:16px;--color:#dd9c32"></i><i style="--x:89%;--delay:1.20s;--drift:45px;--color:#d36b68"></i><i style="--x:27%;--delay:2.05s;--drift:-47px;--color:#b56221"></i><i style="--x:64%;--delay:0.15s;--drift:-18px;--color:#ba384e"></i><i style="--x:2%;--delay:1.00s;--drift:11px;--color:#a72b3e"></i><i style="--x:39%;--delay:1.85s;--drift:40px;--color:#dd9c32"></i><i style="--x:76%;--delay:2.70s;--drift:-52px;--color:#d36b68"></i><i style="--x:14%;--delay:0.80s;--drift:-23px;--color:#b56221"></i><i style="--x:51%;--delay:1.65s;--drift:6px;--color:#ba384e"></i><i style="--x:88%;--delay:2.50s;--drift:35px;--color:#a72b3e"></i><i style="--x:26%;--delay:0.60s;--drift:-57px;--color:#dd9c32"></i><i style="--x:63%;--delay:1.45s;--drift:-28px;--color:#d36b68"></i><i style="--x:1%;--delay:2.30s;--drift:1px;--color:#b56221"></i><i style="--x:38%;--delay:0.40s;--drift:30px;--color:#ba384e"></i><i style="--x:75%;--delay:1.25s;--drift:59px;--color:#a72b3e"></i><i style="--x:13%;--delay:2.10s;--drift:-33px;--color:#dd9c32"></i><i style="--x:50%;--delay:0.20s;--drift:-4px;--color:#d36b68"></i><i style="--x:87%;--delay:1.05s;--drift:25px;--color:#b56221"></i><i style="--x:25%;--delay:1.90s;--drift:54px;--color:#ba384e"></i></div>
   <div class="closing-fireworks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="closing-credit">Made with <span role="img" aria-label="love">♥</span> by #kokantokashi crew</p>
   <div class="closing-silk" aria-hidden="true"></div>
 </section>
+<a class="button closing-more" id="closing-more" href="#closing-details" hidden>Scroll for more details</a>
 </body>
 </html>

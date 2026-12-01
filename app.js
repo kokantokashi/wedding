@@ -59,11 +59,13 @@ for (const event of wedding.events) {
   schedule.append(card);
 }
 
+const countdownTarget = hasDate ? date : new Date(`${wedding.calendarDay}T00:00:00+05:30`);
+const hasCountdown = Number.isFinite(countdownTarget.getTime());
 const clock = document.querySelector("#clock");
 const ended = document.querySelector("#countdown-ended");
 const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
 function updateCountdown() {
-  let remaining = Math.ceil((date.getTime() - Date.now()) / 1000);
+  let remaining = Math.ceil((countdownTarget.getTime() - Date.now()) / 1000);
   if (remaining <= 0) {
     clock.hidden = true;
     ended.hidden = false;
@@ -75,8 +77,8 @@ function updateCountdown() {
   }
   return true;
 }
-document.querySelector(".countdown").hidden = !hasDate;
-if (hasDate && updateCountdown()) {
+document.querySelector(".countdown").hidden = !hasCountdown;
+if (hasCountdown && updateCountdown()) {
   const ticker = setInterval(() => {
     if (!updateCountdown()) clearInterval(ticker);
   }, 1000);

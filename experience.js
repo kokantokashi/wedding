@@ -1,4 +1,5 @@
 const music = document.querySelector("#music");
+let soundtrackStarted = !wedding.music;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (wedding.music) {
@@ -23,7 +24,10 @@ if (wedding.music) {
     seekToStart();
     playSoundtrack();
   });
-  music.addEventListener("playing", clearPlaybackFallback, { once: true });
+  music.addEventListener("playing", () => {
+    soundtrackStarted = true;
+    clearPlaybackFallback();
+  }, { once: true });
   document.addEventListener("click", playSoundtrack, true);
   document.addEventListener("keydown", playSoundtrack, true);
   if (wedding.autoplayMusic) playSoundtrack();

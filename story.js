@@ -15,6 +15,7 @@ const frames = wedding.storyScenes.map(({ src, caption }, index) => {
   art.src = src;
   art.alt = "";
   art.decoding = "async";
+  art.decode?.().catch(() => {});
   frameLayer.append(art);
 
   const step = document.createElement("section");
@@ -39,11 +40,12 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const narrowStage = matchMedia("(max-width: 650px)");
 let pendingFrame = 0;
 
-function drawStory() {
+function drawStory(scrollPosition) {
   pendingFrame = 0;
   if (reduceMotion.matches) return;
   const height = stage.offsetHeight || 1;
-  const progress = clamp(-kahani.getBoundingClientRect().top / height, 0, frames.length + 1);
+  const distance = scrollPosition ?? -kahani.getBoundingClientRect().top;
+  const progress = clamp(distance / height, 0, frames.length + 1);
   const smooth = (start, end) => {
     const t = clamp((progress - start) / (end - start), 0, 1);
     return t * t * (3 - 2 * t);
@@ -72,18 +74,28 @@ function drawStory() {
     const pose = poses[index];
     if (!pose) return;
     art.style.visibility = pose.visible ? "visible" : "hidden";
+    if (!pose.visible) return;
     art.style.transform = `translate3d(${pose.x}%, ${pose.y}%, 0) rotate(${pose.angle}deg) scale(${pose.scale})`;
   });
 }
 function scheduleStory() {
-  if (!pendingFrame) pendingFrame = requestAnimationFrame(drawStory);
+  if (!pendingFrame) pendingFrame = requestAnimationFrame(() => drawStory());
 }
-window.addEventListener("scroll", scheduleStory, { passive: true });
+window.addEventListener("scroll", () => {
+  if (!autoFrame) scheduleStory();
+}, { passive: true });
 window.addEventListener("resize", scheduleStory);
 window.addEventListener("pageshow", scheduleStory);
 reduceMotion.addEventListener("change", scheduleStory);
 drawStory();
 
+const desktopStop = matchMedia("(min-width: 1024px) and (min-aspect-ratio: 1/1)");
+const ganpati = document.querySelector(".closing-ganpati");
+const closingPage = document.querySelector("#closing-page");
+const closingDetails = document.querySelector("#closing-details");
+const closingMore = document.querySelector("#closing-more");
+const calendarScene = document.querySelector(".calendar-scene");
+const celebratingCouple = document.querySelector(".calendar-celebration");
 const closingContent = document.querySelector(".closing-content");
 const scrollControl = document.querySelector("#story-scroll-control");
 const startLinks = document.querySelectorAll(".kahani-start, .kahani-arrow");
@@ -91,29 +103,43 @@ let autoFrame = 0;
 let autoDelay = 0;
 let previousTime = 0;
 let targetScroll = 0;
+let autoLimit = 0;
+let waitingForSoundtrack = false;
+let scrollHasStarted = false;
 
 function scrollLimit() {
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const content = closingContent.getBoundingClientRect();
-  const center = window.scrollY + content.top + closingContent.offsetHeight / 2;
-  return clamp(center - window.innerHeight / 2, 0, maxScroll);
+  const creamTop = window.scrollY + closingPage.getBoundingClientRect().top;
+  const calendar = calendarScene.getBoundingClientRect();
+  const sceneBottom = calendar.top + Math.max(calendar.height, celebratingCouple.offsetTop + celebratingCouple.offsetHeight);
+  const fitCouple = window.scrollY + sceneBottom + 28 - window.innerHeight;
+  if (desktopStop.matches) {
+    const topClearance = Math.max(10, window.innerHeight * .012);
+    const ganpatiTop = window.scrollY + ganpati.getBoundingClientRect().top;
+    return clamp(ganpatiTop - topClearance, 0, maxScroll);
+  }
+  return clamp(Math.max(creamTop, fitCouple), 0, maxScroll);
 }
 function pauseAutoScroll() {
   window.clearTimeout(autoDelay);
   cancelAnimationFrame(autoFrame);
   autoDelay = autoFrame = previousTime = 0;
+  waitingForSoundtrack = false;
   scrollControl.textContent = "Resume scrolling";
 }
 function advanceScroll(time) {
   const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
   previousTime = time;
-  const limit = scrollLimit();
+  const limit = autoLimit;
   const speed = limit / 12000;
   targetScroll = Math.min(limit, targetScroll + elapsed * speed);
   window.scrollTo({ top: targetScroll, behavior: "instant" });
+  drawStory(targetScroll);
   if (targetScroll >= limit) {
+    scrollHasStarted = false;
     pauseAutoScroll();
     scrollControl.hidden = true;
+    syncMoreDetails();
     return;
   }
   autoFrame = requestAnimationFrame(advanceScroll);
@@ -123,21 +149,30 @@ function startAutoScroll() {
   window.clearTimeout(autoDelay);
   autoDelay = 0;
   targetScroll = window.scrollY;
-  if (targetScroll >= scrollLimit()) return;
+  autoLimit = scrollLimit();
+  if (targetScroll >= autoLimit) return;
+  if (!soundtrackStarted) {
+    waitingForSoundtrack = true;
+    scrollControl.textContent = "Pause scrolling";
+    return;
+  }
+  waitingForSoundtrack = false;
+  scrollHasStarted = true;
   scrollControl.hidden = false;
   scrollControl.textContent = "Pause scrolling";
   autoFrame = requestAnimationFrame(advanceScroll);
 }
 function prepareAutoScroll() {
   pauseAutoScroll();
-  scrollControl.hidden = reduceMotion.matches;
+  scrollHasStarted = false;
+  scrollControl.hidden = true;
   if (!reduceMotion.matches && !location.hash && window.scrollY < 2) {
     scrollControl.textContent = "Pause scrolling";
     autoDelay = window.setTimeout(startAutoScroll, 2400);
   }
 }
 scrollControl.addEventListener("click", () => {
-  if (autoFrame || autoDelay) pauseAutoScroll();
+  if (autoFrame || autoDelay || waitingForSoundtrack) pauseAutoScroll();
   else startAutoScroll();
 });
 startLinks.forEach(link => link.addEventListener("click", event => {
@@ -152,9 +187,26 @@ window.addEventListener("keydown", event => {
 });
 document.querySelector(".kahani-skip").addEventListener("click", pauseAutoScroll);
 reduceMotion.addEventListener("change", prepareAutoScroll);
+music.addEventListener("playing", () => {
+  if (waitingForSoundtrack) startAutoScroll();
+});
 prepareAutoScroll();
 
-const closingPage = document.querySelector("#closing-page");
+function syncMoreDetails() {
+  const cream = closingPage.getBoundingClientRect();
+  closingMore.hidden = cream.top > 8 || closingDetails.getBoundingClientRect().top < window.innerHeight * .75;
+  if (!autoFrame) scrollControl.hidden = reduceMotion.matches || !scrollHasStarted || cream.top <= 8;
+}
+window.addEventListener("scroll", () => {
+  if (!autoFrame) syncMoreDetails();
+}, { passive: true });
+window.addEventListener("resize", () => {
+  if (autoFrame) autoLimit = scrollLimit();
+});
+window.addEventListener("resize", syncMoreDetails);
+closingMore.addEventListener("click", pauseAutoScroll);
+syncMoreDetails();
+
 if ("IntersectionObserver" in window) {
   const closingObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -165,7 +217,6 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.25 });
   closingObserver.observe(closingContent);
-  const calendarScene = document.querySelector(".calendar-scene");
   calendarScene.classList.add("animation-ready");
   const calendarObserver = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) {
