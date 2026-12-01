@@ -14,6 +14,7 @@
 </head>
 <body>
 <header id="kahani" class="kahani" aria-labelledby="kahani-title">
+  <div class="kahani-frame" aria-hidden="true"></div>
   <div class="kahani-hashtag"><p>#konkantokashi</p></div>
   <div class="kahani-stage" aria-hidden="true">
     <div class="kahani-city"></div>
@@ -26,16 +27,16 @@
         <img class="wedding-logo opening-logo" data-opening-logo src="assets/logo-draw.svg" width="196" height="213" alt="">
         <p class="eyebrow" data-fill="storyLocation"></p>
         <h1 id="kahani-title"><span data-fill="storyNames"></span><i>ki kahani</i></h1>
-        <a class="kahani-start" href="#scene-1">A Little Love Story</a>
-        <a class="kahani-arrow" href="#scene-1" aria-label="Go to the first scene"><span aria-hidden="true"></span></a>
+
+
       </div>
-      <a class="kahani-skip" href="#closing-page">Skip to the invitation</a>
+
     </section>
     <div id="kahani-scenes"></div>
     <div class="kahani-step kahani-final" aria-hidden="true"></div>
   </div>
 </header>
-<button type="button" class="story-scroll-control" id="story-scroll-control" hidden>Pause scrolling</button>
+
 <audio id="music" preload="auto"></audio>
 <main id="invitation" hidden>
   <nav aria-label="Invitation sections"><a href="#couple">The couple</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></nav>
@@ -194,6 +195,5 @@
   <p class="closing-credit">Made with <span role="img" aria-label="love">♥</span> by #kokantokashi crew</p>
   <div class="closing-silk" aria-hidden="true"></div>
 </section>
-<a class="button closing-more" id="closing-more" href="#closing-details" hidden>Scroll for more details</a>
 </body>
 </html>
